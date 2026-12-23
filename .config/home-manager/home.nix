@@ -23,6 +23,7 @@
     ];
     allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
       "discord"
+      "discord-unwrapped"
       "google-chrome"
     ];
     nix.settings.experimental-features = ["nix-command" "flakes"];
@@ -108,7 +109,11 @@ set completeopt=menuone,longest,preview
 
 set wildignore+=*/.git/*,*/.hg/*,*/.svn/*
 
+set cmdheight=0
+
 colorscheme tokyonight
+lua vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+lua vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
     '';
 
     # install needed binaries here

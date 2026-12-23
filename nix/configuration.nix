@@ -55,7 +55,8 @@
   };
 
   # Nihongo jyouzu
-  i18n.inputMethod.enabled = "fcitx5";
+  i18n.inputMethod.enable = true;
+  i18n.inputMethod.type = "fcitx5";
   i18n.inputMethod.fcitx5.addons = with pkgs; [ fcitx5-mozc ];
 
   # Enable the X11 windowing system.
@@ -74,7 +75,7 @@
     alsa.enable = true;
     pulse.enable = true;
   };
-  hardware.pulseaudio.extraConfig = "unload-module module-suspend-on-idle";
+  services.pulseaudio.extraConfig = "unload-module module-suspend-on-idle";
 
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
@@ -128,6 +129,12 @@
     text = ''
       auth include login
     '';
+  };
+
+  services.logind.settings.Login = {
+    IdleAction="suspend";
+    IdleActionSec="10min";
+    HandleLidSwitch="suspend-then-hibernate";
   };
 
   programs.zsh.enable = true;
