@@ -1,0 +1,5 @@
+tab_bar_visibility: Never
+theme: dark
+gutter:
+  block_column_width: 1
+  timestamps: false
